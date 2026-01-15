@@ -1,0 +1,215 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(circle at top, #020617, #000);
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* CANVAS */
+canvas {
+    display: block;
+}
+
+/* HUD */
+#hud {
+    position: fixed;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 30px;
+    background: rgba(0,0,0,0.6);
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+/* SCREENS */
+.screen {
+    position: fixed;
+    inset: 0;
+    background: rgba(2,6,23,0.96);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    z-index: 10;
+    transition: all 0.3s ease-in-out;
+}
+
+.hidden {
+    display: none;
+}
+
+/* BUTTONS */
+button {
+    padding: 12px 28px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+    cursor: pointer;
+    color: white;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 10px #0ea5e9;
+}
+
+/* SELECT */
+select {
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: none;
+    background: #111;
+    color: white;
+    font-size: 14px;
+}
+
+/* PAUSE MENU */
+#pauseMenu h1 {
+    font-size: 48px;
+    margin-bottom: 30px;
+}
+
+#pauseMenu button {
+    width: 200px;
+    margin: 10px 0;
+}
+
+/* SHOP */
+#shopScreen h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+#shopScreen p {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+#shopItems {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.shopItem {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    width: 150px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    animation: fadeInUp 0.5s ease forwards;
+}
+
+.shopItem h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.shopItem p {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.shopItem button {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    margin-bottom: 5px;
+}
+
+.shopItem .status {
+    font-size: 14px;
+    color: #fef3c7;
+    font-weight: bold;
+}
+
+/* Hover animacija */
+.shopItem:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 15px #f59e0b;
+}
+
+/* LEVELS */
+#levelsScreen h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+#levelList {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.levelBtn {
+    background: linear-gradient(135deg, #10b981, #047857);
+    padding: 15px 25px;
+    border-radius: 12px;
+    font-size: 16px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.levelBtn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 12px #10b981;
+}
+
+/* PRAVILA */
+#rulesScreen h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+#rulesScreen p {
+    max-width: 600px;
+    text-align: left;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+#rulesScreen button {
+    margin-top: 20px;
+    padding: 12px 28px;
+    font-size: 16px;
+}
+
+/* ANIMATIONS */
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MINI MAPA */
+#miniMap {
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    width: 200px;       /* širina mape */
+    height: 200px;      /* visina mape */
+    border: 2px solid #fff;
+    border-radius: 10px;
+    background: rgba(0,0,0,0.6);
+    z-index: 20;
+}
+
+

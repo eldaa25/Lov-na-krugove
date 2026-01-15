@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <title>Lov na krugove</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- START SCREEN -->
+<div id="startScreen" class="screen">
+    <h1>Lov na krugove</h1>
+    <p>Manje jedite, veće izbjegavajte.</p>
+
+    <!-- Skin -->
+    <label>Izaberi skin:</label>
+    <select id="skinSelect">
+        <option value="classic">Classic</option>
+        <option value="neon">Neon</option>
+        <option value="fire">Fire</option>
+        <option value="ice">Ice</option>
+    </select>
+
+    <!-- Tema -->
+    <label>Izaberi temu:</label>
+    <select id="themeSelect">
+        <option value="dark">Dark</option>
+        <option value="space">Space</option>
+        <option value="sunset">Sunset</option>
+    </select>
+
+    <button id="startBtn">Započni igru</button>
+</div>
+
+<!-- GAME OVER -->
+<div id="gameOverScreen" class="screen hidden">
+    <h1>Kraj igre</h1>
+    <p id="finalStats"></p>
+    <button id="restartBtn">Nova igra</button>
+</div>
+
+<!-- HUD -->
+<div id="hud">
+    <span>Veličina: <strong id="size">20</strong></span>
+    <span>Vrijeme: <strong id="time">0</strong>s</span>
+    <span id="moneyDisplay">Novac: 0</span>
+    <span id="shield">Štit: OFF</span>
+    <span>Level: <strong id="levelDisplay">1</strong></span>
+</div>
+
+
+
+<!-- MAPA (mini mapa) -->
+<canvas id="miniMap" width="200" height="150" style="position: fixed; bottom: 10px; left: 10px; border: 2px solid white; background: rgba(0,0,0,0.5); z-index: 15;"></canvas>
+
+<!-- ESC MENU -->
+<div id="pauseMenu" class="screen hidden">
+    <h1>Meni</h1>
+    <button id="resumeBtn">Nastavi igru</button>
+    <button id="shopBtn">Shop</button>
+    <button id="levelsBtn">Leveli</button>
+    <button id="rulesBtn">Pravila</button>
+</div>
+
+<!-- Overlay za pravila -->
+<div id="rulesScreen" class="screen hidden">
+    <h1>Pravila igre</h1>
+    <p>
+        Cilj igre je skupljati manje krugove kako bi igrač rastao, dok istovremeno mora izbjegavati veće krugove. <br>
+        Dodirivanje kruga koji je veći od igrača odmah završava igru. <br>
+        Svaki pojedeni krug donosi novac koji se prikazuje u HUD-u. <br>
+        Novac se može koristiti u shopu za kupovinu dodatnih stvari. <br>
+        Igra sadrži više različitih levela koje igrač može samostalno birati. <br>
+        Svaki level ima različitu težinu. <br>
+        Tokom igre se povremeno pojavljuju power-upovi (npr. štit ili ubrzanje) koji se aktiviraju odmah nakon preuzimanja. <br>
+        U svakom levelu igrač pokušava preživjeti što duže i povećati svoju veličinu. <br>
+        HUD prikazuje veličinu igrača, vrijeme provedeno u igri, količinu novca i trenutno odabrani level. <br>
+        Cilj je ostvariti što bolji rezultat na svakom levelu. <br>
+    </p>
+    <button id="rulesBackBtn">Nazad</button>
+</div>
+
+<!-- SHOP -->
+<div id="shopScreen" class="screen hidden">
+    <h1>Shop</h1>
+    <div id="shopItems">
+        <div class="shopItem" data-cost="10">
+            <h3>Promjena boje</h3>
+            <p>Cijena: 10</p>
+            <button>Kupi</button>
+            <p class="status"></p>
+        </div>
+        <div class="shopItem" data-cost="20">
+            <h3>Bonus poeni</h3>
+            <p>Cijena: 20</p>
+            <button>Kupi</button>
+            <p class="status"></p>
+        </div>
+        <div class="shopItem" data-cost="30">
+            <h3>Specijalni krug</h3>
+            <p>Cijena: 30</p>
+            <button>Kupi</button>
+            <p class="status"></p>
+        </div>
+    </div>
+    <button id="shopBackBtn">Nazad</button>
+</div>
+
+<!-- LEVELI -->
+<div id="levelsScreen" class="screen hidden">
+    <h1>Leveli</h1>
+    <div id="levelList">
+        <button class="levelBtn" data-level="1">Level 1</button>
+        <button class="levelBtn" data-level="2">Level 2</button>
+        <button class="levelBtn" data-level="3">Level 3</button>
+        <button class="levelBtn" data-level="4">Level 4</button>
+        <button class="levelBtn" data-level="5">Level 5</button>
+    </div>
+    <button id="levelsBackBtn">Nazad</button>
+</div>
+
+<canvas id="gameCanvas"></canvas>
+
+<script src="script.js"></script>
+</body>
+</html>
